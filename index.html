@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CTF Player Portal</title>
+    <link rel="stylesheet" href="assets/style.css" />
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="left-section">
+            <div class="tag">COMP50003 Cyber Security 2</div>
+
+            <h1>Modern Web & AI CTF Arena</h1>
+
+            <p>
+                Join the Capture The Flag platform, solve cybersecurity challenges,
+                capture hidden flags, and improve your offensive and defensive security skills.
+            </p>
+
+            <div class="category-box">
+                <h3>Challenge Categories</h3>
+                <span>Session Hijacking</span>
+                <span>Binary Exploitation</span>
+                <span>Cryptography</span>
+                <span>Steganography</span>
+                <span>AI Security</span>
+                <span>Docker Security</span>
+            </div>
+        </div>
+
+        <div class="auth-card">
+
+            <div class="tabs">
+                <button id="loginTab" class="active" onclick="showLogin()">Login</button>
+                <button id="registerTab" onclick="showRegister()">Register</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" class="form active" action="auth.php" method="POST">
+                <input type="hidden" name="action" value="login" />
+
+                <h2>Player Login</h2>
+                <p class="small-text">Access your CTF dashboard</p>
+
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter username" required />
+
+                <label>Password</label>
+                <div class="password-group">
+                    <input type="password" name="password" id="loginPassword" placeholder="Enter password" required />
+                    <button type="button" onclick="togglePassword('loginPassword')">Show</button>
+                </div>
+
+                <button type="submit" class="main-btn">Login</button>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="registerForm" class="form" action="auth.php" method="POST">
+                <input type="hidden" name="action" value="register" />
+
+                <h2>Create Account</h2>
+                <p class="small-text">Register as a CTF player</p>
+
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter username" required />
+
+                <label>Password</label>
+                <div class="password-group">
+                    <input type="password" name="password" id="registerPassword" placeholder="Minimum 6 characters"
+                        required />
+                    <button type="button" onclick="togglePassword('registerPassword')">Show</button>
+                </div>
+
+                <button type="submit" class="main-btn">Register</button>
+            </form>
+
+        </div>
+    </div>
+
+    <script src="assets/app.js"></script>
+</body>
+
+</html>
